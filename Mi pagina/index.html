@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Quieres salir conmigo?</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      padding: 30px;
+    }
+
+    img {
+      width: 300px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .btn {
+      display: block;
+      margin: 20px auto;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      font-size: 22px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #btnSi { background: #39b449; }
+    #btnNo { background: #d64541; }
+
+    /* Botón de música */
+    #btnAudio {
+      background: #555;
+      color: white;
+      border-radius: 10px;
+      padding: 12px 25px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>¿Quieres salir conmigo?</h1>
+
+  <!-- ⭐ Imagen inicial -->
+  <img id="gatito"
+       src="https://i.pinimg.com/736x/81/e1/90/81e19050787949f1020b7efff9cd8e17.jpg"
+       alt="imagen">
+
+  <br><br>
+
+  <!-- ⭐ Botones -->
+  <button id="btnSi" class="btn">Sí</button>
+  <button id="btnNo" class="btn">No...</button>
+
+  <!-- ⭐ Audio -->
+  <audio id="musica" src="boyfriend.mp3.mp3" loop controls></audio>
+  <button id="btnAudio">⏸️ Pausar música</button>
+
+
+  <script>
+    // -----------------------------------------------------------
+    // ⭐ LISTA DE IMÁGENES ORDENADAS ⭐
+    // -----------------------------------------------------------
+    const imagenes = [
+      "https://i.pinimg.com/736x/81/e1/90/81e19050787949f1020b7efff9cd8e17.jpg",  // changuito traje
+      "https://i.pinimg.com/736x/04/8a/de/048ade19ee69619070167fee94ffd870.jpg",
+      "https://www.looper.com/img/gallery/marcel-the-shell-with-shoes-on-details-you-only-notice-as-an-adult/intro-1656512785.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWuYcaJi-vHPPR92bfnR9EQIdZvEOMWJcHgQ&s",
+      "https://ep01.epimg.net/verne/imagenes/2020/04/23/articulo/1587636831_778297_1588153649_sumario_normal.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdfT6EM4PLrQUcBkuBKBiS5MTbNRzf1sUKs1Ao2CQ3YuqzG2tPLYequGEfTmfTIrd3PxA&usqp=CAU",
+      "https://i.pinimg.com/736x/e3/6c/07/e36c07e256eb65f91998ea99a640f741.jpg",
+      "https://i.pinimg.com/736x/95/12/18/951218527741cd7ca8075e52d79b5bdb.jpg",
+      "https://i.pinimg.com/736x/a0/d5/a0/a0d5a0f9de2aaa55407ed9b0e39e5adf.jpg",
+      "https://i.pinimg.com/736x/3a/e2/67/3ae26717e3d04d646eca49f633c12589.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJZOCDjXCxFiBZoIaSKo_qoJtxSGTBUwPmMQ&s",
+      "https://i.pinimg.com/736x/a7/67/ca/a767ca6d0e98d43b0f6904b865caa6f7.jpg",
+      "https://i.pinimg.com/736x/ca/1a/9c/ca1a9c1c599babf521c06f67bd53be34.jpg",
+      "https://i.pinimg.com/736x/a2/a1/d7/a2a1d72988084d0e02adb8ebcdf6bd51.jpg",
+      "https://i.pinimg.com/736x/29/70/52/2970520b7069945d60d4d3482691f9d7.jpg",
+      "https://i.pinimg.com/1200x/ec/a3/05/eca3058fc89dc993df6fd6b026b0cbaa.jpg",
+      "https://i.pinimg.com/1200x/c1/8a/d8/c18ad8b147b757fe9d41d0f4f16f5d9b.jpg",
+      "https://i.pinimg.com/736x/72/de/40/72de40632d3c70dfeaf5a945afd4f335.jpg",
+      "https://i.pinimg.com/736x/df/21/ba/df21badbbfe320775f1145d350d7bbc3.jpg",
+      "https://i.pinimg.com/1200x/1b/77/0e/1b770e8161fcd9f133bea80bbd37fccb.jpg"
+    ];
+
+    // ⭐ Textos del botón rojo
+    const textosNo = [
+      "No...",
+      "¿Tan pocas posibilidades le ves?",
+      "Hazlo por Marcel",
+      "Lo hiciste llorar :c",
+      "Escoge tu color favorito",
+      "Mentirosa",
+      "Me rindo",
+      "Mentí, soy hombre 😈",
+      "Es broma, de verdad quiero salir contigo",
+      "¿Estás disfrutando que te ruegue?",
+      "Pavimentando para arrastrarme más",
+      "Listo! ¿Entonces sí?",
+      "Ya me quedé sin ideas pero no sin ganas",
+      "Ya estás convencida, ya no te mientas",
+      "Arriba ⬆️",
+      "Por favor",
+      "Sí en rojo",
+      "Acepto de nuevo",
+      "¡Encantada!",
+      "Sabía que aceptarías"
+    ];
+
+    let index = 0;
+    let size = 22;
+
+    const img = document.getElementById("gatito");
+    const btnSi = document.getElementById("btnSi");
+    const btnNo = document.getElementById("btnNo");
+    const audio = document.getElementById("musica");
+    const btnAudio = document.getElementById("btnAudio");
+
+    // -----------------------------------------------------------
+    // ⭐ BOTÓN "NO"
+    // -----------------------------------------------------------
+    btnNo.onclick = () => {
+      size += 10;
+      btnSi.style.fontSize = size + "px";
+      btnSi.style.padding = (size / 1.5) + "px " + (size * 1.5) + "px";
+
+      index = (index + 1) % imagenes.length;
+      img.src = imagenes[index];
+
+      btnNo.innerText = textosNo[index % textosNo.length];
+
+      if (audio.paused) audio.play().catch(() => {});
+    };
+
+    // -----------------------------------------------------------
+    // ⭐ BOTÓN "SÍ"
+    // -----------------------------------------------------------
+    btnSi.onclick = () => {
+      window.location.href = "gracias.html";
+    };
+
+    // -----------------------------------------------------------
+    // ⭐ PLAY / PAUSE MUSIC
+    // -----------------------------------------------------------
+    audio.volume = 0.8;
+
+    btnAudio.onclick = () => {
+      if (audio.paused) {
+        audio.play();
+        btnAudio.innerText = "⏸️ Pausar música";
+      } else {
+        audio.pause();
+        btnAudio.innerText = "▶️ Reproducir música";
+      }
+    };
+  </script>
+
+</body>
+</html>
